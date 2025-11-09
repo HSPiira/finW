@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { env } from '../utils/env'
 
 export default function Navigation() {
   return (
@@ -15,7 +16,7 @@ export default function Navigation() {
           </NavLink>
         </li>
         <li>
-          <a href="mailto:hello@fintegrate.africa" className="nav-link">
+          <a href={`mailto:${env.contact.email}`} className="nav-link">
             Contact
           </a>
         </li>

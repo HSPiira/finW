@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState, useCallback } from 'react'
 import { leaderboardColumns } from '../data/constants'
 import { parseNumericValue, formatFinancialMetric, formatPeriod } from '../utils/formatters'
+import { env } from '../utils/env'
 
 export default function FinancialsPage() {
   const [financialRecords, setFinancialRecords] = useState([])
   const [isLoadingRecords, setIsLoadingRecords] = useState(true)
   const [recordsError, setRecordsError] = useState(null)
   const [currentPage, setCurrentPage] = useState(1)
-  const pageSize = 10
+  const pageSize = env.pagination.defaultPageSize
 
   useEffect(() => {
     let isMounted = true
@@ -17,7 +18,7 @@ export default function FinancialsPage() {
         setIsLoadingRecords(true)
         setRecordsError(null)
 
-        const response = await fetch('/MOCK_DATA.json')
+        const response = await fetch(env.api.dataSource)
         if (!response.ok) {
           throw new Error(`Failed to load mock data (status ${response.status})`)
         }

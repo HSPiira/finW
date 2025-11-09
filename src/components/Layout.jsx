@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import qqIcon from '../assets/qq-icon.svg'
 import Navigation from './Navigation'
+import { env } from '../utils/env'
 
 export default function Layout() {
   const location = useLocation()
@@ -33,7 +34,7 @@ export default function Layout() {
           <p>Request enterprise pricing, contributor onboarding, or investor briefing materials.</p>
         </div>
         <div className="footer-actions">
-          <a href="mailto:hello@fintegrate.africa" className="cta-secondary">
+          <a href={`mailto:${env.contact.email}`} className="cta-secondary">
             Email the team
           </a>
           <a href="https://trustmrr.com/" target="_blank" rel="noreferrer" className="cta-link">
