@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import qqIcon from '../assets/qq-icon.svg'
+import Navigation from './Navigation'
 
 export default function Layout() {
   const location = useLocation()
@@ -16,6 +17,7 @@ export default function Layout() {
           <NavLink to="/" className="page-brand-link" aria-label="Fintegrate home">
             <img src={qqIcon} alt="Fintegrate" className="brand-icon" />
           </NavLink>
+          <Navigation />
         </aside>
 
         <main className="page-column page-column--main main-content">
