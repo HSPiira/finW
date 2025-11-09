@@ -1,0 +1,113 @@
+import { signalMetrics, pillars, architecture, roadmap } from '../data/constants'
+
+export default function LandingPage() {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="hero-pill">Verified African Economic Intelligence</p>
+          <h1>A trust-grade data engine bridging traditional finance and decentralized value exchange.</h1>
+          <p className="hero-subtitle">
+            Fintegrate aggregates and monetizes African macro, trade, and alternative datasets with instant APIs, live dashboards, and a TAO-incentivized Bittensor layer for verified contributions.
+          </p>
+          <div className="hero-actions">
+            <button className="cta-primary">Book a Demo</button>
+            <button className="cta-secondary">Download Overview</button>
+          </div>
+        </div>
+        <div className="hero-card">
+          <h2>Why Fintegrate</h2>
+          <ul>
+            <li>One integration for 27 African markets.</li>
+            <li>Machine-audited quality, compliance, and lineage.</li>
+            <li>Subnet incentives unlock previously inaccessible datasets.</li>
+          </ul>
+          <div className="hero-card-footer">
+            <span className="hero-card-label">Powered by</span>
+            <span className="hero-card-stack">FastAPI · Next.js · Bittensor</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="metrics" id="platform">
+        <div className="section-head">
+          <h2>Platform Signal Board</h2>
+          <p>Live metrics from ingestion, quality, and decentralized participation — refreshed every 15 minutes.</p>
+        </div>
+        <div className="metrics-grid">
+          {signalMetrics.map((metric) => (
+            <article key={metric.label} className="metric-card">
+              <span className="metric-value">{metric.value}</span>
+              <h3>{metric.label}</h3>
+              <p>{metric.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="pillars">
+        <div className="section-head">
+          <h2>Full-Stack Data Commercialization</h2>
+          <p>Structured like a revenue leaderboard, architected for compliance and monetization scale.</p>
+        </div>
+        <div className="pillar-grid">
+          {pillars.map((pillar) => (
+            <div key={pillar.title} className="pillar-card">
+              <h3>{pillar.title}</h3>
+              <ul>
+                {pillar.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="architecture" id="architecture">
+        <div className="section-head">
+          <h2>Reference Architecture</h2>
+          <p>Composable blocks inspired by TrustMRR&apos;s data transparency for verifiable financial datasets.</p>
+        </div>
+        <div className="architecture-table">
+          <div className="architecture-header">
+            <span>Layer</span>
+            <span>Description</span>
+            <span>Key Capabilities</span>
+          </div>
+          {architecture.map((item) => (
+            <div key={item.name} className="architecture-row">
+              <div className="architecture-name">{item.name}</div>
+              <div className="architecture-description">{item.description}</div>
+              <div className="architecture-tags">
+                {item.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="roadmap" id="roadmap">
+        <div className="section-head">
+          <h2>Monetization Roadmap</h2>
+          <p>Aligning data utility with incentive design — from subscriptions to decentralized marketplaces.</p>
+        </div>
+        <div className="roadmap-grid">
+          {roadmap.map((stage) => (
+            <div key={stage.phase} className="roadmap-card">
+              <span className="roadmap-phase">{stage.phase}</span>
+              <h3>{stage.title}</h3>
+              <ul>
+                {stage.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  )
+}
