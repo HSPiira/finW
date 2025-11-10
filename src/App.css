@@ -336,10 +336,19 @@
 }
 
 .metric-cell {
-  border: 1px solid rgba(15, 23, 42, 0.08);
   padding: 0;
   width: 50%;
   vertical-align: top;
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.metric-cell:nth-child(2) {
+  border-right: none;
+}
+
+.metrics-table tr:last-child .metric-cell {
+  border-bottom: none;
 }
 
 .metric-content {
@@ -1053,13 +1062,12 @@
   .metric-cell {
     display: block;
     width: 100%;
-    border-left: 1px solid rgba(15, 23, 42, 0.08);
-    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    border-right: none;
     border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   }
 
-  .metric-cell:first-child {
-    border-top: 1px solid rgba(15, 23, 42, 0.08);
+  .metric-cell:last-child {
+    border-bottom: none;
   }
 
   .metric-content {
