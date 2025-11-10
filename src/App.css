@@ -187,24 +187,21 @@
 .main-content {
   width: 100%;
   max-width: 100%;
-  margin: 0 auto;
-  padding-top: 0;
-  padding-bottom: 4rem;
+  padding: 2rem 0;
   overflow-wrap: break-word;
 }
 
 .financials {
-  width: min(1200px, 92vw);
-  margin: 0.5rem auto 3.25rem;
+  width: 100%;
   padding: 0;
+  margin-bottom: 2rem;
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 2rem;
-  align-items: center;
-  margin-bottom: 3.25rem;
+  margin-bottom: 3rem;
 }
 
 .hero-copy {
@@ -225,16 +222,17 @@
 }
 
 .hero h1 {
-  font-size: clamp(2.3rem, 5vw, 3.5rem);
-  line-height: 1.1;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
   margin: 0;
   color: #0f172a;
+  font-weight: 700;
 }
 
 .hero-subtitle {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: rgba(15, 23, 42, 0.7);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(15, 23, 42, 0.65);
 }
 
 .hero-actions {
@@ -244,14 +242,14 @@
 }
 
 .hero-card {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.6);
   padding: 1.5rem;
-  border-radius: 1rem;
-  border: none;
-  box-shadow: none;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  max-width: 600px;
 }
 
 .hero-card h2 {
@@ -286,43 +284,44 @@
 .section-head {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
 .section-head h2 {
   margin: 0;
-  font-size: clamp(2rem, 3vw, 2.6rem);
-  letter-spacing: 0.02em;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: 0.01em;
+  font-weight: 700;
 }
 
 .section-head p {
   margin: 0;
-  color: rgba(15, 23, 42, 0.68);
-  max-width: 720px;
+  color: rgba(15, 23, 42, 0.65);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .financials-title {
-  font-size: clamp(2rem, 3vw, 2.6rem);
-  letter-spacing: 0.02em;
-  margin: 0 0 0.6rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
 }
 
 .financials-description {
-  margin: 0 0 2rem;
-  color: rgba(15, 23, 42, 0.68);
-  max-width: 800px;
-  line-height: 1.6;
-  font-size: 1rem;
+  margin: 0 0 1.5rem;
+  color: rgba(15, 23, 42, 0.65);
+  line-height: 1.5;
+  font-size: 0.95rem;
 }
 
 .metrics {
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 1.4rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.75rem;
   border: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 2rem;
-  margin-bottom: 3.25rem;
-  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .metrics-grid {
@@ -368,7 +367,7 @@
 }
 
 .pillars {
-  margin-bottom: 3.25rem;
+  margin-bottom: 2.5rem;
 }
 
 .pillar-grid {
@@ -378,14 +377,13 @@
 }
 
 .pillar-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.75rem;
   border: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 1.75rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+  gap: 0.75rem;
 }
 
 .pillar-card h3 {
@@ -402,12 +400,11 @@
 }
 
 .architecture {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 1.4rem;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  padding: 2.1rem;
-  margin-bottom: 3.25rem;
-  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.09);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .architecture-table {
@@ -653,7 +650,7 @@
 }
 
 .roadmap {
-  margin-bottom: 3.25rem;
+  margin-bottom: 2.5rem;
 }
 
 .roadmap-grid {
@@ -663,14 +660,13 @@
 }
 
 .roadmap-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: 1.1rem;
-  padding: 1.8rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+  gap: 0.75rem;
 }
 
 .roadmap-phase {
@@ -939,12 +935,11 @@
   }
 
   .hero {
-    grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
   .hero-card {
-    order: -1;
+    max-width: 100%;
   }
 
   .architecture-header,
@@ -959,7 +954,7 @@
 
   .main-content {
     width: 100%;
-    padding-bottom: 2rem;
+    padding: 1.5rem 0;
   }
 }
 
