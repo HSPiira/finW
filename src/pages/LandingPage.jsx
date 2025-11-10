@@ -79,17 +79,25 @@ export default function LandingPage() {
           <h2>Full-Stack Data Commercialization</h2>
           <p>Structured like a revenue leaderboard, architected for compliance and monetization scale.</p>
         </div>
-        <div className="pillar-grid">
-          {pillars.map((pillar) => (
-            <div key={pillar.title} className="pillar-card">
-              <h3>{pillar.title}</h3>
-              <ul>
-                {pillar.points.map((point) => (
-                  <li key={point}>{point}</li>
+        <div className="pillars-table-wrapper">
+          <table className="pillars-table">
+            <tbody>
+              <tr>
+                {pillars.map((pillar) => (
+                  <td key={pillar.title} className="pillar-cell">
+                    <div className="pillar-content">
+                      <h3 className="pillar-title">{pillar.title}</h3>
+                      <ul className="pillar-list">
+                        {pillar.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </td>
                 ))}
-              </ul>
-            </div>
-          ))}
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
