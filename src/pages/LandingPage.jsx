@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { signalMetrics, pillars, architecture, roadmap } from '../data/constants'
 
 export default function LandingPage() {
@@ -12,7 +13,9 @@ export default function LandingPage() {
           </p>
           <div className="hero-actions">
             <button className="cta-primary">Book a Demo</button>
-            <button className="cta-secondary">Download Overview</button>
+            <Link to="/financials" className="cta-secondary">
+              Financials Overview
+            </Link>
           </div>
         </div>
         <div className="hero-card">
@@ -131,18 +134,27 @@ export default function LandingPage() {
           <h2>Monetization Roadmap</h2>
           <p>Aligning data utility with incentive design — from subscriptions to decentralized marketplaces.</p>
         </div>
-        <div className="roadmap-grid">
-          {roadmap.map((stage) => (
-            <div key={stage.phase} className="roadmap-card">
-              <span className="roadmap-phase">{stage.phase}</span>
-              <h3>{stage.title}</h3>
-              <ul>
-                {stage.items.map((item) => (
-                  <li key={item}>{item}</li>
+
+        <div className="pillars-table-wrapper roadmap-table-wrapper">
+          <table className="pillars-table roadmap-table">
+            <tbody>
+              <tr>
+                {roadmap.map((stage) => (
+                  <td key={stage.phase} className="pillar-cell roadmap-cell">
+                    <div className="pillar-content roadmap-content">
+                      <span className="roadmap-phase">{stage.phase}</span>
+                      <h3 className="pillar-title roadmap-title">{stage.title}</h3>
+                      <ul className="pillar-list roadmap-list">
+                        {stage.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </td>
                 ))}
-              </ul>
-            </div>
-          ))}
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
     </>

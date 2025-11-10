@@ -7,8 +7,8 @@ export default function Navigation() {
       <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'nav-link--active' : ''}`}>
         Home
       </NavLink>
-      <NavLink to="/data" className={({ isActive }) => `nav-link ${isActive ? 'nav-link--active' : ''}`}>
-        Financial Data
+      <NavLink to="/financials" className={({ isActive }) => `nav-link ${isActive ? 'nav-link--active' : ''}`}>
+        Financial Overview
       </NavLink>
       <a href={`mailto:${env.contact.email}`} className="nav-link">
         Contact

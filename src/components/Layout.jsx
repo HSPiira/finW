@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import qqIcon from '../assets/qq-icon.svg'
-import Navigation from './Navigation'
 import RightColumn from './RightColumn'
+import ThemeToggle from './ThemeToggle'
 import { env } from '../utils/env'
 
 export default function Layout() {
@@ -19,7 +19,6 @@ export default function Layout() {
           <NavLink to="/" className="page-brand-link" aria-label="Fintegrate home">
             <img src={qqIcon} alt="Fintegrate" className="brand-icon" />
           </NavLink>
-          <Navigation />
         </aside>
 
         <main className="page-column page-column--main main-content">
@@ -38,7 +37,10 @@ export default function Layout() {
             <span className="footer-divider">·</span>
             <a href="https://trustmrr.com/" target="_blank" rel="noreferrer" className="footer-link">TrustMRR</a>
           </div>
-          <p className="footer-copyright">© {new Date().getFullYear()} Fintegrate. All rights reserved.</p>
+          <div className="footer-actions">
+            <p className="footer-copyright">© {new Date().getFullYear()} Fintegrate. All rights reserved.</p>
+            <ThemeToggle />
+          </div>
         </div>
       </footer>
     </div>

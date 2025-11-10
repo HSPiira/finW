@@ -23,7 +23,7 @@ function App() {
             }
           />
           <Route
-            path="data"
+            path="financials"
             element={
               <Suspense fallback={<Loading />}>
                 <FinancialsPage />
