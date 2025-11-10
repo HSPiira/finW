@@ -34,14 +34,43 @@ export default function LandingPage() {
           <h2>Platform Signal Board</h2>
           <p>Live metrics from ingestion, quality, and decentralized participation — refreshed every 15 minutes.</p>
         </div>
-        <div className="metrics-grid">
-          {signalMetrics.map((metric) => (
-            <article key={metric.label} className="metric-card">
-              <span className="metric-value">{metric.value}</span>
-              <h3>{metric.label}</h3>
-              <p>{metric.detail}</p>
-            </article>
-          ))}
+        <div className="metrics-table-wrapper">
+          <table className="metrics-table">
+            <tbody>
+              <tr>
+                <td className="metric-cell">
+                  <div className="metric-content">
+                    <span className="metric-value">{signalMetrics[0].value}</span>
+                    <h3 className="metric-label">{signalMetrics[0].label}</h3>
+                    <p className="metric-detail">{signalMetrics[0].detail}</p>
+                  </div>
+                </td>
+                <td className="metric-cell">
+                  <div className="metric-content">
+                    <span className="metric-value">{signalMetrics[1].value}</span>
+                    <h3 className="metric-label">{signalMetrics[1].label}</h3>
+                    <p className="metric-detail">{signalMetrics[1].detail}</p>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td className="metric-cell">
+                  <div className="metric-content">
+                    <span className="metric-value">{signalMetrics[2].value}</span>
+                    <h3 className="metric-label">{signalMetrics[2].label}</h3>
+                    <p className="metric-detail">{signalMetrics[2].detail}</p>
+                  </div>
+                </td>
+                <td className="metric-cell">
+                  <div className="metric-content">
+                    <span className="metric-value">{signalMetrics[3].value}</span>
+                    <h3 className="metric-label">{signalMetrics[3].label}</h3>
+                    <p className="metric-detail">{signalMetrics[3].detail}</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
