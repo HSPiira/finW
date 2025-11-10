@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import qqIcon from '../assets/qq-icon.svg'
 import Navigation from './Navigation'
+import RightColumn from './RightColumn'
 import { env } from '../utils/env'
 
 export default function Layout() {
@@ -25,23 +26,20 @@ export default function Layout() {
           <Outlet />
         </main>
 
-        <aside className="page-column page-column--sidebar" />
+        <aside className="page-column page-column--sidebar">
+          <RightColumn />
+        </aside>
       </div>
 
-      <footer className="footer" id="contact">
-        <div>
-          <h2>Ready to integrate African economic intelligence?</h2>
-          <p>Request enterprise pricing, contributor onboarding, or investor briefing materials.</p>
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-links">
+            <a href={`mailto:${env.contact.email}`} className="footer-link">Contact</a>
+            <span className="footer-divider">·</span>
+            <a href="https://trustmrr.com/" target="_blank" rel="noreferrer" className="footer-link">TrustMRR</a>
+          </div>
+          <p className="footer-copyright">© {new Date().getFullYear()} Fintegrate. All rights reserved.</p>
         </div>
-        <div className="footer-actions">
-          <a href={`mailto:${env.contact.email}`} className="cta-secondary">
-            Email the team
-          </a>
-          <a href="https://trustmrr.com/" target="_blank" rel="noreferrer" className="cta-link">
-            Inspired by TrustMRR
-          </a>
-        </div>
-        <p className="footer-note">© {new Date().getFullYear()} Fintegrate · Secure · Compliant · Decentralized</p>
       </footer>
     </div>
   )
