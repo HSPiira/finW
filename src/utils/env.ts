@@ -37,10 +37,10 @@ export const isProd = env.app.env === 'production'
 
 /**
  * Get full API URL by combining base URL and endpoint
- * @param {string} endpoint - API endpoint path
- * @returns {string} Full URL
+ * @param endpoint - API endpoint path
+ * @returns Full URL
  */
-export function getApiUrl(endpoint) {
+export function getApiUrl(endpoint: string): string {
   const base = env.api.baseUrl.endsWith('/') ? env.api.baseUrl.slice(0, -1) : env.api.baseUrl
   const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
   return `${base}${path}`

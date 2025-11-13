@@ -1,11 +1,22 @@
-export const signalMetrics = [
+export interface SignalMetric {
+  label: string
+  value: string
+  detail: string
+}
+
+export const signalMetrics: SignalMetric[] = [
   { label: 'Integrated Sources', value: '85+', detail: 'Central banks, regulators, trade bureaus, and fintech APIs across 27 African markets.' },
   { label: 'Normalized Datasets', value: '12 TB', detail: 'Macroeconomics, FX, trade corridors, digital payments, mobility, climate, and alternative data.' },
   { label: 'Latency SLA', value: '< 10 min', detail: 'Streaming ingestion with incremental harmonization and anomaly detection.' },
   { label: 'Subnet Contributors', value: '350+', detail: 'Validators, data miners, and auditors rewarded in TAO on the Fintegrate Bittensor subnet.' },
 ]
 
-export const pillars = [
+export interface Pillar {
+  title: string
+  points: string[]
+}
+
+export const pillars: Pillar[] = [
   {
     title: 'Data Pipeline Layer',
     points: [
@@ -32,7 +43,13 @@ export const pillars = [
   },
 ]
 
-export const architecture = [
+export interface Architecture {
+  name: string
+  description: string
+  tags: string[]
+}
+
+export const architecture: Architecture[] = [
   {
     name: 'Collection',
     description: 'Streaming connectors and scrapers normalize public, private, and alt data into canonical events.',
@@ -55,7 +72,13 @@ export const architecture = [
   },
 ]
 
-export const roadmap = [
+export interface RoadmapPhase {
+  phase: string
+  title: string
+  items: string[]
+}
+
+export const roadmap: RoadmapPhase[] = [
   {
     phase: 'Phase 1 · Q1–Q2',
     title: 'Subscription Intelligence Platform',
@@ -85,7 +108,17 @@ export const roadmap = [
   },
 ]
 
-export const leaderboardColumns = [
+export type ColumnType = 'Rank' | 'Company' | 'String' | 'Period' | 'Money' | 'Integer'
+export type ColumnAlign = 'left' | 'center' | 'right'
+
+export interface LeaderboardColumn {
+  key: string
+  label: string
+  type: ColumnType
+  align?: ColumnAlign
+}
+
+export const leaderboardColumns: LeaderboardColumn[] = [
   { key: 'rank', label: '#', type: 'Rank', align: 'center' },
   { key: 'company', label: 'Company', type: 'Company' },
   { key: 'country', label: 'Country', type: 'String' },
@@ -96,7 +129,7 @@ export const leaderboardColumns = [
   { key: 'employee_count', label: 'Team', type: 'Integer', align: 'right' },
 ]
 
-export const currencySymbolMap = {
+export const currencySymbolMap: Record<string, string> = {
   // USD
   USD: '$',
   Dollar: '$',

@@ -1,6 +1,6 @@
 import { currencySymbolMap } from '../data/constants'
 
-export const parseNumericValue = (value) => {
+export const parseNumericValue = (value: unknown): number | null => {
   if (typeof value === 'number') {
     return Number.isFinite(value) ? value : null
   }
@@ -21,7 +21,7 @@ export const parseNumericValue = (value) => {
   return Number.isFinite(parsed) ? parsed : null
 }
 
-export const formatCompactNumber = (value) => {
+export const formatCompactNumber = (value: number | null): string => {
   if (value === null || !Number.isFinite(value)) {
     return '—'
   }
@@ -43,10 +43,15 @@ export const formatCompactNumber = (value) => {
   return value.toFixed(2)
 }
 
-export const resolveCurrencySymbol = (record, rawValue) => {
+interface FinancialRecord {
+  currency?: string
+  [key: string]: unknown
+}
+
+export const resolveCurrencySymbol = (record: FinancialRecord, rawValue: unknown): string => {
   // Try to get from record currency field
   if (record.currency && currencySymbolMap[record.currency]) {
-    return currencySymbolMap[record.currency]
+    return currencySymbolMap[record.currency] ?? '$'
   }
 
   // Try to extract from the value string
@@ -61,20 +66,20 @@ export const resolveCurrencySymbol = (record, rawValue) => {
   return '$'
 }
 
-export const formatFinancialMetric = (value, record) => {
+export const formatFinancialMetric = (value: unknown, record: FinancialRecord): string => {
   const numericValue = parseNumericValue(value)
 
   if (numericValue === null) {
-    return value ?? '—'
+    return typeof value === 'string' ? value : '—'
   }
 
   const symbol = resolveCurrencySymbol(record, value)
   return `${symbol}${formatCompactNumber(numericValue)}`
 }
 
-export const formatPeriod = (value) => {
+export const formatPeriod = (value: unknown): string => {
   if (typeof value !== 'string') {
-    return value ?? '—'
+    return typeof value === 'string' ? value : '—'
   }
 
   const isoMatch = value.match(/^(\d{4})-(\d{2})$/)
@@ -82,15 +87,18 @@ export const formatPeriod = (value) => {
     return value
   }
 
-  const [, year, month] = isoMatch
+  const month = isoMatch[2]
 
   // Use year/month directly to avoid timezone issues
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  const monthIndex = parseInt(month, 10) - 1
+  const monthIndex = parseInt(month ?? '0', 10) - 1
 
   if (monthIndex < 0 || monthIndex > 11) {
     return value
   }
 
-  return `${monthNames[monthIndex]} ${year}`
+  const year = isoMatch[1]
+  const monthName = monthNames[monthIndex]
+
+  return `${monthName} ${year}`
 }

@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, ReactElement } from 'react'
 
 const STORAGE_KEY = 'finw-theme-preference'
-const THEME_SEQUENCE = ['light', 'dark', 'system']
+const THEME_SEQUENCE = ['light', 'dark', 'system'] as const
 
-const icons = {
+type Theme = typeof THEME_SEQUENCE[number]
+
+const icons: Record<Theme, ReactElement> = {
   light: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
       <circle cx="12" cy="12" r="4.5" />
@@ -23,7 +25,7 @@ const icons = {
   ),
 }
 
-const labels = {
+const labels: Record<Theme, string> = {
   light: 'Light',
   dark: 'Dark',
   system: 'System',
@@ -31,7 +33,7 @@ const labels = {
 
 const isBrowser = typeof window !== 'undefined'
 
-function resolveTheme(theme) {
+function resolveTheme(theme: Theme): 'light' | 'dark' {
   if (!isBrowser) return 'light'
   if (theme === 'system') {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
@@ -39,21 +41,21 @@ function resolveTheme(theme) {
   return theme
 }
 
-function applyTheme(theme) {
+function applyTheme(theme: Theme): void {
   if (!isBrowser) return
   const resolved = resolveTheme(theme)
   document.body.classList.toggle('theme-dark', resolved === 'dark')
 }
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('system')
+  const [theme, setTheme] = useState<Theme>('system')
 
   useEffect(() => {
     if (!isBrowser) return
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (stored && THEME_SEQUENCE.includes(stored)) {
-      setTheme(stored)
-      applyTheme(stored)
+    if (stored && THEME_SEQUENCE.includes(stored as Theme)) {
+      setTheme(stored as Theme)
+      applyTheme(stored as Theme)
     } else {
       setTheme('system')
       applyTheme('system')
@@ -85,7 +87,7 @@ export default function ThemeToggle() {
     setTheme((prev) => {
       const index = THEME_SEQUENCE.indexOf(prev)
       const next = THEME_SEQUENCE[(index + 1) % THEME_SEQUENCE.length]
-      return next
+      return next ?? 'system'
     })
   }
 
@@ -103,4 +105,3 @@ export default function ThemeToggle() {
     </button>
   )
 }
-

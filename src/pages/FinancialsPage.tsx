@@ -1,12 +1,27 @@
 import { useEffect, useMemo, useState, useCallback } from 'react'
-import { leaderboardColumns } from '../data/constants'
+import { leaderboardColumns, type LeaderboardColumn } from '../data/constants'
 import { parseNumericValue, formatFinancialMetric, formatPeriod } from '../utils/formatters'
 import { env } from '../utils/env'
 
+interface FinancialRecord {
+  id?: string
+  company_id?: string
+  company_name?: string
+  sector?: string
+  country?: string
+  reporting_period?: string
+  revenue?: unknown
+  net_profit?: unknown
+  cash_flow?: unknown
+  employee_count?: unknown
+  currency?: string
+  [key: string]: unknown
+}
+
 export default function FinancialsPage() {
-  const [financialRecords, setFinancialRecords] = useState([])
+  const [financialRecords, setFinancialRecords] = useState<FinancialRecord[]>([])
   const [isLoadingRecords, setIsLoadingRecords] = useState(true)
-  const [recordsError, setRecordsError] = useState(null)
+  const [recordsError, setRecordsError] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
   const pageSize = env.pagination.defaultPageSize
 
@@ -52,7 +67,7 @@ export default function FinancialsPage() {
       return []
     }
     return [...financialRecords]
-      .filter((record) => record && typeof record === 'object')
+      .filter((record): record is FinancialRecord => record !== null && typeof record === 'object')
       .sort((a, b) => {
         const valueA = parseNumericValue(a?.revenue)
         const valueB = parseNumericValue(b?.revenue)
@@ -70,7 +85,7 @@ export default function FinancialsPage() {
   }, [sortedRecords, currentPage, pageSize])
 
   const goToPage = useCallback(
-    (page) => {
+    (page: number) => {
       setCurrentPage((prev) => {
         const next = Math.min(Math.max(page, 1), totalPages)
         return next === prev ? prev : next
@@ -79,7 +94,7 @@ export default function FinancialsPage() {
     [totalPages]
   )
 
-  const renderCell = useCallback((column, record, index) => {
+  const renderCell = useCallback((column: LeaderboardColumn, record: FinancialRecord, index: number) => {
     switch (column.key) {
       case 'rank':
         return <span className="schema-rank">{index + 1}</span>
@@ -117,7 +132,7 @@ export default function FinancialsPage() {
       }
 
       default:
-        return record[column.key] ?? '—'
+        return String(record[column.key] ?? '—')
     }
   }, [])
 

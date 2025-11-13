@@ -629,7 +629,7 @@ body.theme-dark .schema-rank {
 }
 
 body.theme-dark .schema-table tbody tr:hover {
-  background: rgba(57, 255, 20, 0.08);
+  background: rgba(57, 255, 20, 0.12);
 }
 
 .schema-company {

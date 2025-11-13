@@ -1,6 +1,11 @@
 import Sparkline from './Sparkline'
 
-const insights = [
+interface Insight {
+  title: string
+  items: string[]
+}
+
+const insights: Insight[] = [
   {
     title: 'Data Coverage',
     items: ['27 markets across EMEA', '135K+ company filings', '15 data providers']
@@ -15,7 +20,7 @@ const insights = [
   }
 ]
 
-const toProperCase = (value) =>
+const toProperCase = (value: string): string =>
   value
     .toLowerCase()
     .replace(/([\p{L}\p{M}*]+)/gu, (word) => word.charAt(0).toUpperCase() + word.slice(1))
